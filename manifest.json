@@ -1,0 +1,56 @@
+{
+"update_url": "https://clients2.google.com/service/update2/crx",
+
+  "manifest_version": 3,
+  "name": "Badge Budget",
+  "description": "Calculates Steam badge costs and helps buy cards, including retries for failed purchases.",
+  "version": "1.0.0",
+  "icons": {
+    "16": "data/icons/icon16.png",
+    "32": "data/icons/icon32.png",
+    "48": "data/icons/icon48.png",
+    "128": "data/icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "service_worker": "app.js"
+  },
+  "action": {
+    "default_title": "Badge Budget",
+    "default_icon": {
+      "16": "data/icons/icon16.png",
+      "32": "data/icons/icon32.png",
+      "48": "data/icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://steamcommunity.com/my/badges*",
+        "https://steamcommunity.com/id/*/badges*",
+        "https://steamcommunity.com/profiles/*/badges*",
+        "https://steamcommunity.com/market/multibuy*"
+      ],
+      "js": [
+        "app.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://steamcommunity.com/market/multibuy*"
+      ],
+      "js": [
+        "app.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
